@@ -1,42 +1,41 @@
 
 import "./App.css"
+import { XfollowingCard } from "./XFollowingCard";
 
 function App(){
-  //!Dar estilo a los componentes
+  //!Componente Reutilizable
   /*
-  Estilo en linea
-  <article style="display:flex"></article> Esto es erroneo
-  Para poder hacerlo, el estilo ha que introducirlo como un objeto. Y las propiedades nombrarlas como camelCase, sino no funciona.
+  El componente que hemos definido, lo hemos nombrado como App, para hacerlo correctamente, deberiamos de asociarle un nombre afín a su objetivo, XFollowingCard.jsx e importarlo en  nuestro App.jsx.
 
-  <article style={{display:flex}}></article>
-  Esta forma, no es la correcta e hacerlo ni la más cómoda. A veces si que es util. 
+  Un componente JSX debe de devolver un solo elemento Raiz.
+    <XfollowingCard></XfollowingCard>
+    <XfollowingCard></XfollowingCard>
+    <XfollowingCard></XfollowingCard>
+  Esto daría error.
+  Para solucionarlo lo tengo que meter dentro de un contenedor, div, React.Fragment o lo más utilizado <></>
 
-  Para hacerlo correctamente, mos creamos App.css donde le vamos a dar estilo a nuestro componente.
-  Para los estilos de componentes se pueden utilizar otras tecnologías como css module, tailwind...
+  Ahora si funciona, pero me doy cuenta que que si quiero personalizar mi componente igual que en las funciones tengo que parametrizarlas, de esta forma, me permite reutilizar los componentes.
+
+  Vamos a parametrizar mi XFollowingCard.jsx
+
+  Me doy cuenta de que cuando hay varios componentes juntos necesitan un padding, el problema es que si edito el estilo de mi componente App.css, puede haber ocasiones que un componente en solitario no lo necesite, para solucionar esto, los componentes se meten en otros contenedores, y se les da estilo a esos contenedores.
+
+  Esos contenedores los estilizo en el index.css
   */
 
-  /*
-  Para identificar a los elementos del html o podemos hacer con:
-    -id: no es recomendable porqque nuestro objetivo es que nuestro componente sea reutilizable. El id no se puede repetir.
-    -class: No es válido, ya que cuando se traduce jsx lo hace a javascript y la palabra class est´reservada.
-    -className: Forma correcta. Puedes utilizar la nomenclatura que quieras.
-  */
 
   return(
-
-    <article className="x-followCard">
-      <header className="x-followCard-header">
-        <img className="x-followCard-avatar" src="https://unavatar.io/x/ar53764fran" alt="El avatar de X" />
-        <div className="x-followCard-info">
-            <strong>Francisco José Aranda Serrano</strong>
-            <span className="x-followCard-infoUsername">@ar53764fran</span>
-        </div>
-      </header>
-      <aside>
-        <button className="x-followCard-button">Seguir</button>
-      </aside>
-    </article>
-
+    <>
+      <section className="OneCard">
+          <XfollowingCard username="Ar53764Fran" name="Francisco Aranda Serrano"></XfollowingCard>
+      </section>
+      <section className="MoreCard">
+          <XfollowingCard username="Ar53764Fran" name="Francisco Aranda Serrano"></XfollowingCard>
+          <XfollowingCard username="realDonaldTrump" name="Donald Trump"></XfollowingCard>
+          <XfollowingCard username="TheBigBossPutin" name="Vladimir Putin"></XfollowingCard>
+      </section>
+      
+    </>
   );
 }
 
