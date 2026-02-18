@@ -22,3 +22,4 @@ root.render(
 );
 
 //!Damos estilo  a nuestra web en /src/index.css
+//!Damos estilo a nuestros componentes /src/App.css
