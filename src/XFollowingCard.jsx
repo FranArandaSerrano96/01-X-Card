@@ -33,10 +33,9 @@
  export function XfollowingCard({formatUserName,username,name,isFollowing}){
     let url="https://unavatar.io/x/"+username;
     //!Parametrizar el componente
-    /*Las funciones en vez de crearlas entro del componente,lo ideal es pasarselas al componente como parámetro.Pasarle al componente una función so significa que le estemos pasando la ejecución de la función, es decir el return. Lo que le pasamos es cómo es esa función para que la utilice cuando y donde quiera.
+    /*Ahora mi componente no está recibiendo una función, sino un elemento.
     */
 
-    
     return(
     
     <article className="x-followCard">
@@ -45,7 +44,7 @@
         <img className="x-followCard-avatar" src={url} alt="El avatar de X" />
         <div className="x-followCard-info">
             <strong>{name}</strong>
-            <span className="x-followCard-infoUsername">{formatUserName(username)}</span>
+            <span className="x-followCard-infoUsername">{formatUserName}</span>
         </div>
       </header>
       <aside>
