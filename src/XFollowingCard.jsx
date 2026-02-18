@@ -4,11 +4,13 @@
  export function XfollowingCard({username,name,isFollowing}){
 
     //!Parametrizar el componente
-    //Los parámetros se pasan como un objeto.
-
+    /*Si nos damos cuenta, el parámetro isFollowing no se ha utilizado.
+    Si un parámetro no se iniciliza o no se pasa, tiene el valor undefined no false.
+    */
     //Javascript
     let url="https://unavatar.io/x/"+username;
 
+    console.log(isFollowing)
     return(
     
     <article className="x-followCard">
