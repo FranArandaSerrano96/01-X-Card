@@ -1,16 +1,24 @@
 
-//!Características de las Props
+//!Estados
 /*
-  -Son inmutableso deben de ser inmutables. Ejm: username="@"+username;Si lo necesito me declaro una nueva variable.
-  Si recibo un vector de tamaño 4 y le añado un elemnto con push, estaría mal.
+  El estado es similar a cuendo entramos en clase, puede estar la luz encendida o apagada en función de como esté la luz, la clase tiene una apariencia u otra. Este concepto es igual con los componentes y nos ayudan a que tengan vida.
+
+  Vamos hacer que si pongo el ratón encima del botón cambie la estética en función de si lo estoy siguiendo o no.
 */
-//!Props de tipo children
-/*
-Se le llama children al elemento envuelto en otro.Ejm: El texto del buttom es el children del buttom. A su vez, buttum es el children de aside. Esto o podemos hacer a nivel de componentes. Para ello se utiliza el parámetro children. Vamos a posarle a nuestro componente el name mendiante children
-*/
+
 
  export function XfollowingCard({username,children,isFollowing}){
     let url="https://unavatar.io/x/"+username;
+
+    let texto=isFollowing ? "Siguiendo":"Seguir";//Es una ternaria, si isFollowing es true, el texto="Siguiendo" si es false texto="seguir"
+    /*
+    if(isFollowing){
+      texto="Siguiendo"
+    }else{
+      texto="Seguir"
+    }
+    */
+   let buttonClassName=isFollowing ? "x-followCard-button is-following":"x-followCard-button"
     
     return(
     
@@ -24,7 +32,7 @@ Se le llama children al elemento envuelto en otro.Ejm: El texto del buttom es el
         </div>
       </header>
       <aside>
-        <button className="x-followCard-button">Seguir</button>
+        <button className={buttonClassName}>{texto}</button>
       </aside>
     </article> 
     )
