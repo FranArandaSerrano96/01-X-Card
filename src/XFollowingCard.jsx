@@ -1,41 +1,17 @@
 
-
+//!Características de las Props
 /*
- export function XfollowingCard({username,name,isFollowing}){
-    let url="https://unavatar.io/x/"+username;
-    //!Parametrizar el componente
-    Vamos a crear una función para que concatene el username con @
-    
-
-    function formatUserName(username){
-        return "@"+username
-    }
-
-    return(
-    
-    <article className="x-followCard">
-    
-      <header className="x-followCard-header">
-        <img className="x-followCard-avatar" src={url} alt="El avatar de X" />
-        <div className="x-followCard-info">
-            <strong>{name}</strong>
-            <span className="x-followCard-infoUsername">{formatUserName(username)}</span>
-        </div>
-      </header>
-      <aside>
-        <button className="x-followCard-button">Seguir</button>
-      </aside>
-    </article> 
-    )
-}
+  -Son inmutableso deben de ser inmutables. Ejm: username="@"+username;Si lo necesito me declaro una nueva variable.
+  Si recibo un vector de tamaño 4 y le añado un elemnto con push, estaría mal.
+*/
+//!Props de tipo children
+/*
+Se le llama children al elemento envuelto en otro.Ejm: El texto del buttom es el children del buttom. A su vez, buttum es el children de aside. Esto o podemos hacer a nivel de componentes. Para ello se utiliza el parámetro children. Vamos a posarle a nuestro componente el name mendiante children
 */
 
- export function XfollowingCard({formatUserName,username,name,isFollowing}){
+ export function XfollowingCard({username,children,isFollowing}){
     let url="https://unavatar.io/x/"+username;
-    //!Parametrizar el componente
-    /*Ahora mi componente no está recibiendo una función, sino un elemento.
-    */
-
+    
     return(
     
     <article className="x-followCard">
@@ -43,8 +19,8 @@
       <header className="x-followCard-header">
         <img className="x-followCard-avatar" src={url} alt="El avatar de X" />
         <div className="x-followCard-info">
-            <strong>{name}</strong>
-            <span className="x-followCard-infoUsername">{formatUserName}</span>
+            <strong>{children}</strong>
+            <span className="x-followCard-infoUsername">@{username}</span>
         </div>
       </header>
       <aside>

@@ -12,12 +12,12 @@ function App(){
   return(
     <>
       <section className="OneCard">
-          <XfollowingCard formatUserName={userNameFormated} isFollowing username="Ar53764Fran" name="Francisco Aranda Serrano"></XfollowingCard>
+          <XfollowingCard formatUserName={userNameFormated} isFollowing username="Ar53764Fran" >Francisco Aranda Serrano</XfollowingCard>
       </section>
       <section className="MoreCard">
-          <XfollowingCard formatUserName={userNameFormated} isFollowing={false} username="Ar53764Fran" name="Francisco Aranda Serrano"></XfollowingCard>"
-          <XfollowingCard formatUserName={userNameFormated} isFollowing username="realDonaldTrump" name="Donald Trump"></XfollowingCard>
-          <XfollowingCard formatUserName={userNameFormated} isFollowing username="TheBigBossPutin" name="Vladimir Putin"></XfollowingCard>
+          <XfollowingCard formatUserName={userNameFormated} isFollowing={false} username="Ar53764Fran"> Francisco Aranda Serrano</XfollowingCard>
+          <XfollowingCard formatUserName={userNameFormated} isFollowing username="realDonaldTrump" >Donald Trump</XfollowingCard>
+          <XfollowingCard formatUserName={userNameFormated} isFollowing username="TheBigBossPutin" >Vladimir Putin</XfollowingCard>
       </section>
       
     </>
