@@ -1,10 +1,8 @@
 
 import {useState } from "react";
 
-//!Estados Inicialización
-/*
-Nuestro componente ahora no necesit que el usuario le indique el estado en el que se encuentra. Pero si es conveniente que el usuario le diga el estado inicial. Para eso, declaramos una props initialIsFollowing para inicializar nuestro componente.
-*/
+//!Componente Finalizado
+
 
  export function XfollowingCard({username,children,initialIsFollowing}){
     let url="https://unavatar.io/x/"+username;
@@ -16,9 +14,7 @@ Nuestro componente ahora no necesit que el usuario le indique el estado en el qu
     function hacerClick(){
       setIsFollowing(!isFollowing);
     }
-  
-    console.log("Estado de XFollowing(Hijo):"+isFollowing);
-
+    
    let buttonClassName=isFollowing ? "x-followCard-button is-following":"x-followCard-button"
     
     return(
