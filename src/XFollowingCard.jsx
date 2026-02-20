@@ -1,23 +1,15 @@
 
 import {useState } from "react";
 
-//!Estados
+//!Estados Inicialización
 /*
-  El estado es similar a cuendo entramos en clase, puede estar la luz encendida o apagada en función de como esté la luz, la clase tiene una apariencia u otra. Este concepto es igual con los componentes y nos ayudan a que tengan vida.
-
-  Vamos hacer que si pongo el ratón encima del botón cambie la estética en función de si lo estoy siguiendo o no.
+Nuestro componente ahora no necesit que el usuario le indique el estado en el que se encuentra. Pero si es conveniente que el usuario le diga el estado inicial. Para eso, declaramos una props initialIsFollowing para inicializar nuestro componente.
 */
 
-//!Reenderizado
-/*
-Si nos damos cuenta cada vez que cambia de estado un componente, se reenderiza de nuevo, todo el html?no, solamente el elemento que haya cambiado con respecto al estado inicial.Cómo lo hace? React hace una foto inicial de todo el DOM que reenderiza al inicio y luego solamente se centra en los elementos que cambian. Ventajas? Mayor velocidad y menor carga en nuestro sitio web.React viene de Reaccionar, cada vez que un componente cambia de estado se renderiza de nuevo
-*/
-
-
- export function XfollowingCard({username,children}){
+ export function XfollowingCard({username,children,initialIsFollowing}){
     let url="https://unavatar.io/x/"+username;
 
-    let [isFollowing,setIsFollowing]=useState(false);
+    let [isFollowing,setIsFollowing]=useState(initialIsFollowing);//Utilizo la variable initialIsFollowing para inicializar el estado de mi componente
 
     let texto=isFollowing ? "Siguiendo":"Seguir";
     
