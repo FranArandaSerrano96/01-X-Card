@@ -3,7 +3,7 @@ import "./App.css"
 import { XfollowingCard } from "./XFollowingCard";
 
 function App(){
-  //!Array de Elementos
+  //!Componente Finalizado
   /*
   Vamos a simular que hacemos una petición a una API con fetch o con axios.get()...nos devuelve un array de objetos. Lo que tendríamos que hacer es reenderizar esos objetos.
   */
